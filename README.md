@@ -1,37 +1,12 @@
 # Little Rubber Duck
-
-A scroll-driven, single-scene React / TypeScript / Vite experience using Three.js, React Three Fiber and Drei. No API keys or backend.
-
-## Local development
-
-Use Node.js **22.12 or later**.
-
-```sh
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite. Scroll down to dive; scroll up to reverse. The Pause 3D control switches to a static experience. OS reduced-motion preferences automatically use this fallback.
-
-## Production and deployment
-
-```sh
-npm run build
-npm run preview
-```
-
-Deploy `dist/` to any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Build command: `npm run build`; output: `dist`; Node: 22. Point littlerubberduck.com to your hosting provider using its custom-domain instructions. For subdirectory hosting, configure Vite's `base` option.
-
-## Editing the studio
-
-- `src/projects.ts`: central project configuration, founder message, contact email and headshot path. Every project supports a logo, description, status and external URL. Only Live projects with URLs display visit links. Current statuses are intentionally unlaunched placeholders; confirm before publishing.
-- `public/founder-placeholder.svg`: replace with a portrait and update the path in the configuration.
-- `src/components/Ocean.tsx`: procedural rubber duck, water shaders, bubbles, lighting and camera keyframes. Camera progression is derived directly from scroll and reverses naturally. The founder stamp is mounted on the duck's underside; a readable HTML equivalent is also provided.
-- `src/App.tsx`: accessible semantic content and scroll tracking.
-- `src/style.css`: responsive editorial layout and reduced-motion styles.
-
-The 3D environment uses locally generated lighting; no model or HDR downloads are needed. Google Fonts is optional: system sans-serif fallbacks are provided if unavailable. Rendering resolution is capped to control GPU cost. WebGL errors fall back to a static duck while the content remains available.
-
-## Before publishing
-
-Replace the founder portrait, confirm the founding year/contact address, and add verified project statuses and URLs. Check on target mobile hardware; animation performance depends on the GPU.
+A silent, overhead pool built with native JavaScript modules, transparent object artwork, a muted sea-glass surface over fine quartz plaster, illustrated pool deck and Canvas 2D waves. No runtime dependencies.
+## Run locally
+From the repository root run `python3 -m http.server 8000 --directory dist` and open http://localhost:8000.
+## Deploy
+Import the repository into Vercel using the Other framework preset. The included vercel.json selects dist as the output directory. There is no build step. The same directory works on any static host.
+## Edit the pool
+Edit dist/objects.js to change an object's ID, asset path, longest dimension in CSS pixels, relative mass, normalized starting coordinates or initial angle in degrees. To add an object, put its transparent PNG in dist/art and add an item to the array. Keep its ID unique. The default helper resolves art/<id>.png relative to the page.
+## Links and actions
+Set an object's url to a destination, or register a function in the actions map in dist/app.js and supply its key as the object's clickAction. A registered action takes precedence over a URL. The six-pixel movement threshold separates tapping from throwing. Actionable objects support native keyboard activation.
+## Implementation
+dist/physics.js integrates drift, drag, collisions, rotation and rotated boundary checks. dist/water.js simulates a damped 2D wave field with reflecting walls, overlapping waves and displacement from moving objects. dist/app.js handles pointer capture, responsive layout, animation and the native credit dialog. Reduced-motion preferences stop ambient drift, rotation and soften wave contrast. scripts/water.py regenerates the baked water textures with NumPy, SciPy and Pillow.

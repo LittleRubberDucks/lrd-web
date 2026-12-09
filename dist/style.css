@@ -1,0 +1,39 @@
+*{box-sizing:border-box}html,body,#pool{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}body{font-family:Arial,sans-serif;color:#124b57}#pool{position:relative;isolation:isolate;background:#83cfdc url(./art/tiles.webp) repeat;background-size:980px;touch-action:none;user-select:none;-webkit-user-select:none}.light,.sun,canvas,#objects{position:absolute;inset:0;pointer-events:none}.light{inset:-4%;background:url(./art/light.webp) repeat;background-size:940px;mix-blend-mode:screen;opacity:.8;animation:light 12s ease-in-out infinite alternate}.sun{background:linear-gradient(124deg,#effff45e,transparent 50%,#13779529)}@keyframes light{to{transform:translate(8px,-5px) scale(1.016) skew(-.55deg,.28deg)}}h1{position:absolute;top:max(24px,env(safe-area-inset-top));left:max(30px,env(safe-area-inset-left));margin:0;font:italic 900 28px/.9 Georgia,serif;letter-spacing:-3px;color:#154c59;pointer-events:none}canvas{width:100%;height:100%}.float{border:0;background:none;padding:0;position:absolute;top:0;left:0;touch-action:none;cursor:grab;pointer-events:auto;will-change:transform;-webkit-tap-highlight-color:transparent}.float:active{cursor:grabbing}.float img{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(7px 14px 6px #21596155) drop-shadow(1px 2px 1px #306a7040)}.float:focus-visible{outline:2px dashed #195f70;outline-offset:6px;border-radius:24px}dialog{border:1px solid #fff;border-radius:12px;background:#fffffff2;color:#193f47;padding:38px 48px;box-shadow:0 12px 42px #144d582e}dialog::backdrop{background:#18434b12}dialog p{margin:0;font:italic 25px Georgia,serif}dialog button{position:absolute;right:4px;top:2px;width:32px;height:32px;border:0;background:transparent;font-size:20px;color:#54737a;cursor:pointer}@media(prefers-reduced-motion:reduce){.light{animation:none}}
+
+/* The deck and drain surround a separate, clipped water surface. */
+body{--rim:clamp(9px,1.15vmin,15px);background-color:#dcd9cb;background-image:linear-gradient(90deg,#928e7b40 1px,transparent 2px),linear-gradient(#928e7b40 1px,transparent 2px),url(./art/deck.webp);background-size:106px 78px,106px 78px,180px 180px}
+h1{position:absolute;top:clamp(9px,1.8vh,22px);left:clamp(18px,3vw,52px);font:600 clamp(14px,1.9vmin,20px)/1 Arial,Helvetica,sans-serif;letter-spacing:.045em;color:#364e50}
+.coping{position:absolute;inset:clamp(37px,6.5vh,76px) clamp(16px,3vw,56px) clamp(23px,4.4vh,54px);padding:var(--rim);border-radius:15px;background:repeating-linear-gradient(90deg,transparent 0 49px,#aca999 49px 50px),#f5f1df;box-shadow:0 0 0 1px #929384,0 0 0 4px #d7d5c6,0 0 0 5px #b4b5a7,0 3px 6px #706e6030}
+.coping::before{content:"";position:absolute;inset:2px 0;border-radius:inherit;background:repeating-linear-gradient(0deg,transparent 0 48px,#aaa99c 49px 50px);mask:linear-gradient(90deg,#000 var(--rim),transparent var(--rim),transparent calc(100% - var(--rim)),#000 0);pointer-events:none}
+#pool{border-radius:5px;background-size:600px;box-shadow:0 0 0 2px #417980}
+#pool::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 3px #38899a99,inset 5px 8px 13px #19637650,inset -2px -2px 3px #e4ffff88}
+.light{background-size:710px;opacity:.58}
+.lanes{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-around;pointer-events:none}
+.lanes i{position:relative;margin:0 5%;height:clamp(6px,1.05vmin,12px);background-color:#2b758b;opacity:.48}
+.lanes i,.lanes i::before,.lanes i::after{background-image:repeating-linear-gradient(90deg,transparent 0 12px,#9ccdd37a 12px 13px)}
+.lanes i::before,.lanes i::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:clamp(6px,1.05vmin,12px);height:clamp(31px,6vmin,60px);background-color:inherit}
+.lanes i::after{right:0}
+@media(max-aspect-ratio:3/4){.lanes{flex-direction:row}.lanes i{margin:8% 0;height:auto;width:6px}.lanes i::before,.lanes i::after{left:50%;top:0;transform:translateX(-50%);width:32px;height:6px}.lanes i::after{top:auto;bottom:0}}
+.float img{filter:drop-shadow(3px 6px 3px #14536566)}
+
+/* Cream municipal tiles, blue enamel and striped canvas share the toy palette. */
+body{background-color:#e9ddbf;background-blend-mode:multiply,multiply,soft-light;background-size:78px 78px,78px 78px,180px 180px}
+.coping{inset:clamp(78px,12vh,132px) clamp(19px,4.4vw,82px) clamp(52px,8vh,90px);border-radius:22px;background-color:#f9efcf}
+#pool{
+  background-color:#9ec9c0;
+  background-image:
+    linear-gradient(120deg,rgba(245,233,196,.23),transparent 52%,rgba(72,137,144,.16)),
+    url(./art/plaster.webp);
+  background-size:100% 100%,600px 600px;
+  border-radius:12px;
+  box-shadow:0 0 0 3px #719b96;
+}
+#pool::after{box-shadow:inset 3px 5px 8px #347e9a28}
+.furniture{position:absolute;inset:0;pointer-events:none}
+.furniture img{position:absolute;display:block;filter:drop-shadow(2px 4px 2px #675f4938)}
+.chair{width:clamp(65px,8.7vw,133px);bottom:calc(100% + 8px)}
+.one{right:5%;transform:rotate(-7deg)}.two{right:18%;transform:rotate(6deg)}
+.ladder{width:clamp(41px,4.7vw,73px);top:-11px;left:21%}
+.towel{width:clamp(55px,6.3vw,96px);top:calc(100% + 4px);left:9%;transform:rotate(7deg)}
+@media(max-width:650px){.two{right:31%}.one{right:4%}.chair{bottom:calc(100% + 12px)}}
+@media(max-height:510px){.coping{inset:49px 23px 32px}.chair{width:65px}.towel{width:45px}}
